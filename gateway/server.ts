@@ -3,6 +3,7 @@ import { createManufacturingRouter } from './src/routes/manufacturing.js';
 import { createAssemblySnapshotsRouter } from './src/routes/assemblySnapshots.js';
 import { createArModelsRouter } from './src/routes/arModels.js';
 import { createTexturesRouter } from './src/routes/textures.js';
+import { createManufacturingOrdersRouter } from './src/routes/manufacturingOrders.js';
 import type { Request, Response } from 'express';
 
 const app = express();
@@ -300,6 +301,7 @@ app.use(
 );
 
 app.use('/api/v1/assembly-snapshots', createAssemblySnapshotsRouter());
+app.use('/api/v1/manufacturing-orders', createManufacturingOrdersRouter());
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(
